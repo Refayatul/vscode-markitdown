@@ -1,0 +1,103 @@
+{
+  "name": "vscode-markitdown",
+  "displayName": "MarkItDown",
+  "description": "Convert documents (PDF, Word, Excel, PowerPoint, HTML, and more) to Markdown using Microsoft's MarkItDown.",
+  "version": "0.1.0",
+  "publisher": "Refayatul",
+  "author": {
+    "name": "Refayatul"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Refayatul/vscode-markitdown.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Refayatul/vscode-markitdown/issues"
+  },
+  "homepage": "https://github.com/Refayatul/vscode-markitdown#readme",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Formatters"
+  ],
+  "keywords": [
+    "markdown",
+    "convert",
+    "pdf",
+    "word",
+    "docx",
+    "pptx",
+    "excel",
+    "markitdown",
+    "microsoft"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "16.x",
+    "@types/vscode": "^1.75.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^4.9.5"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "markitdown.convert",
+        "title": "Convert to Markdown"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "markitdown.convert",
+        "key": "ctrl+k m",
+        "mac": "cmd+k m"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "markitdown.convert",
+          "when": "resourceExtname != .md",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "markitdown.convert",
+          "when": "resourceExtname != .md",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "MarkItDown",
+      "properties": {
+        "markitdown.cliPath": {
+          "type": "string",
+          "default": "markitdown",
+          "description": "Path to the markitdown executable. Override if it is not in your system PATH."
+        },
+        "markitdown.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Path to the Python executable (e.g. 'python', 'python3', or an absolute path to a venv). Used to run 'python -m markitdown'."
+        },
+        "markitdown.usePythonModule": {
+          "type": "boolean",
+          "default": false,
+          "description": "Force use of the bare 'markitdown' CLI instead of 'python -m markitdown'."
+        }
+      }
+    }
+  }
+}
