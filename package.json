@@ -1,9 +1,9 @@
 {
   "name": "vscode-markitdown",
-  "displayName": "MarkItDown",
+  "displayName": "convert2markdown",
   "description": "Convert documents (PDF, Word, Excel, PowerPoint, HTML, and more) to Markdown using Microsoft's MarkItDown.",
-  "version": "0.1.0",
-  "publisher": "Refayatul",
+  "version": "0.0.1",
+  "publisher": "refayatul",
   "author": {
     "name": "Refayatul"
   },
